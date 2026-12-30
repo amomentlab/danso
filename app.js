@@ -53,12 +53,16 @@
     [68, 73, 77, 80].forEach((p, i) => tone(ac.destination, p, ac.currentTime + 0.1 + i * 0.14, i === 3 ? 0.6 : 0.16)); mark(0, true);
   }
   // 맞는 소리를 이어서 내면 다음 음으로 간다. 짧은 음은 .2초, 나머지는 .35초. 같은 음이 이어지면 한 번 끊어 불어야 센다
+  // 단소마다 높이가 다르다(논문 실측 약 328Hz ↔ 이론 311Hz, +92센트). 전에는 ±80센트 고정이라 높은 단소는 첫 음에서 멈췄다 → 맞게 넘어간 음들에서 «내 단소 높이»를 배운다(게임과 같이 쓴다: dk_tune)
+  let tune = 0, known = false; const devs = []; try { const q = JSON.parse(localStorage.dk_tune); if (Math.abs(q) <= 1.3) tune = q; } catch (e) { /* 처음 */ }
+  const med = a => a.slice().sort((x, y) => x - y)[a.length >> 1], off = (v, n) => { const a = v - n.p, b = a - tune; return !known && Math.abs(a) < Math.abs(b) ? a : b; };
+  function learnTune(p, vs) { if (vs.length < 9) return; devs.push([p, med(vs) - p]); if (devs.length >= 8) known = true; if (devs.length > 14) devs.shift(); const by = {}; devs.forEach(([q, e]) => (by[q] = by[q] || []).push(e)); const m = Object.values(by).map(med), c = med(m), ok = m.filter(e => Math.abs(e - c) < 0.35); if (devs.length >= 3 && ok.length >= 2 && ok.length >= m.length * 0.7 && Math.abs(c) <= 1.3) { tune = ok.reduce((x, y) => x + y, 0) / ok.length; known = true; put('dk_tune', +tune.toFixed(3)); } }
   function hear() {
     const fr = L.tr.frames.p;
     for (; L.seen < fr.length; L.seen++) {
-      const v = fr[L.seen], n = song.notes[at], need = n.d < 24 ? 20 : 35; if (!v) { if (++L.quiet > 4) { L.ok = 0; L.gap = true; } continue; } L.quiet = 0; const e = v - n.p;
-      if (Math.abs(e) < 0.8) { L.bad = 0; if (++L.ok >= (L.gap ? need : need * 2.4)) { L.ok = 0; if (at + 1 >= song.notes.length) return done(); L.gap = song.notes[at + 1].p !== n.p; at++; ask(); } }
-      else { L.ok = 0; L.gap = true; if (++L.bad > 60) { L.bad = 0; const w = Math.round(v); say(Math.abs(e - 12) < 0.8 ? '손가락은 맞아요. 살살 불어 봐요' : Math.abs(e + 12) < 0.8 ? '손가락은 맞아요. 더 세게 불어 봐요' : KOR[w] ? `지금은 ${full(w)} 소리예요. 손가락을 다시 봐요` : '구멍을 꼭 막고 다시 불어 봐요'); face('hmm'); } }
+      const v = fr[L.seen], n = song.notes[at], need = n.d < 24 ? 20 : 35; if (!v) { if (++L.quiet > 4) { L.ok = 0; L.gap = true; L.prev = 0; } continue; } L.quiet = 0; if (L.prev && Math.abs(v - L.prev) < 0.45) continue; /* 앞 음의 꼬리: 높은 단소에선 앞 음이 다음 음으로 들려 악보가 먼저 넘어갔다 */ const e = off(v, n);
+      if (Math.abs(e) < (known ? 0.8 : 1.3)) { L.bad = 0; (L.vs = L.ok ? L.vs || [] : []).push(v); if (++L.ok >= (L.gap ? need : need * 2.4)) { L.ok = 0; learnTune(n.p, L.vs); L.prev = song.notes[at + 1] && song.notes[at + 1].p !== n.p ? med(L.vs) : 0; if (at + 1 >= song.notes.length) return done(); L.gap = song.notes[at + 1].p !== n.p; at++; ask(); } }
+      else { L.ok = 0; L.gap = true; if (++L.bad > 60) { L.bad = 0; const w = Math.round(v - tune); say(Math.abs(e - 12) < 0.8 ? '손가락은 맞아요. 살살 불어 봐요' : Math.abs(e + 12) < 0.8 ? '손가락은 맞아요. 더 세게 불어 봐요' : KOR[w] ? `지금은 ${full(w)} 소리예요. 손가락을 다시 봐요` : '구멍을 꼭 막고 다시 불어 봐요'); face('hmm'); } }
     }
   }
 
