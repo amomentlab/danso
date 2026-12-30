@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>단소 연습하기</title><meta name="description" content="호랑이, 토끼, 곰과 함께 아리랑과 비행기를 단소로 불어요. 손가락 모양을 그대로 따라 하면 돼요."><meta property="og:title" content="단소 연습하기"><meta name="theme-color" content="#8fd8ff">
+<title>단소 연습하기</title><meta name="description" content="호랑이, 토끼, 곰과 함께 아리랑과 비행기를 단소로 불어요. 손가락 모양을 그대로 따라 하면 돼요."><meta property="og:title" content="단소 연습하기"><meta property="og:description" content="친구 손가락을 따라 하며 쉽고 재미있게 단소를 불어요."><meta property="og:image" content="https://bsg980601-creator.github.io/danso/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#8fd8ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='1' width='10' height='30' rx='4' fill='%23f6d477' stroke='%233a2b3f' stroke-width='2'/%3E%3Ccircle cx='16' cy='11' r='2' fill='%233a2b3f'/%3E%3Ccircle cx='16' cy='17' r='2' fill='%233a2b3f'/%3E%3Ccircle cx='16' cy='23' r='2' fill='%233a2b3f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1230"></head><body class="list">
+<link rel="stylesheet" href="style.css?v=1230b"></head><body class="list">
 <main id="songs">
   <header class="hero"><div id="sky"></div><h1>단소 연습하기</h1><p>누구랑 같이 불까요?</p><div id="friends" role="radiogroup" aria-label="같이 불 친구"></div></header>
+  <p class="ask"><button id="toHow">어떻게 하는지 볼래요</button></p>
   <div id="lv"></div>
+  <section id="how"><h2>이렇게 불어요</h2><ol id="steps"></ol></section>
   <section id="han"><h2>한자 읽는 법</h2><p>한자 왼쪽을 보면 얼마나 높은 소리인지 알 수 있어요</p>
     <div class="hr"><div><b>기본 음</b><ul><li><em>仲</em>중</li><li><em>林</em>임</li><li><em>南</em>남</li><li><em>無</em>무</li></ul><span>아무것도 안 붙어요</span></div>
     <div><b>한 옥타브 높은 음</b><ul><li><em>潢</em>황</li><li><em>汰</em>태</li><li><em>㳞</em>중</li><li><em>淋</em>임</li><li><em>潕</em>무</li></ul><span>물을 뜻하는 <em>氵</em>이 붙어요</span></div></div>
     <p class="nt">한 옥타브 낮은 음에는 사람을 뜻하는 <em>亻</em>이 붙어요.<br>단소에는 나오지 않아요.</p></section>
+  <section id="why"><div><h2>왜 만들었어요?</h2><p>초등학생과 국악을 처음 만나는 아이들이 단소를 쉽고 편하고 재미있게 연습하면 좋겠다는 마음으로 만들었어요.</p></div>
+    <div><h2>선생님과 부모님께</h2><ul><li>설치나 가입 없이 무료로 쓸 수 있어요.</li><li>한 번에 한 명씩, 조용한 곳에서 불어 주세요.</li><li>마이크가 안 켜지면 크롬이나 사파리로 다시 열어 주세요.</li><li>단소 소리는 기기 안에서 듣기만 해요. 저장하거나 보내지 않아요.</li><li>어려워하면 ‘느리게’를 켜고 ‘들어 보기’부터 해 주세요.</li></ul></div></section>
 </main>
 <main id="play">
   <section class="hold" aria-label="단소 잡는 법"><div id="fig"></div><div id="now" aria-live="polite"></div></section>
@@ -23,5 +27,5 @@
   </section>
 </main>
 <dialog id="fin"><div id="finPic"></div><h2>끝까지 불었어요!</h2><p id="finSub"></p><div class="row"><button id="again">다시 불기</button><button id="next">다음 곡</button></div></dialog>
-<script src="dsp.js?v=1230"></script><script src="songs.js?v=1230"></script><script src="art.js?v=1230"></script><script src="app.js?v=1230"></script>
+<script src="dsp.js?v=1230b"></script><script src="songs.js?v=1230b"></script><script src="art.js?v=1230b"></script><script src="app.js?v=1230b"></script>
 </body></html>

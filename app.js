@@ -33,6 +33,7 @@
   const WK = `registerProcessor('cap',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0}process(i){const c=i[0][0];if(c){this.b.set(c,this.n);this.n+=c.length;if(this.n>=1024){this.port.postMessage(this.b.slice());this.n=0}}return true}})`;
   async function learn() {
     if (L) return stopL(true); if (busy) return; busy = true; stopP(); AC(); const me0 = song; let st;
+    if (!navigator.mediaDevices || !window.AudioWorkletNode) { busy = false; return say('여기서는 마이크를 못 써요. 크롬이나 사파리로 열어 주세요'); } // 다른 앱 속 브라우저
     try {
       try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }); }
       catch (e) { return say(e.name === 'NotAllowedError' ? '마이크를 켜야 들을 수 있어요. 주소창 왼쪽에서 허용해 주세요' : '마이크를 못 찾았어요. 선생님께 도와 달라고 해요'); }
@@ -92,6 +93,9 @@
     if (!song) { home(); document.title = '단소 연습하기'; window.scrollTo(0, 0); return; }
     say(''); document.title = song.name + ' · 단소 연습하기'; $('#nm').textContent = song.name; $('#scene').innerHTML = ART.scene(song.id) + `<div id="flag">${ART.flag}</div><div id="pal">${ART.icon(song.id)}</div>`; sheet(); $('.work').scrollTop = 0; mark(0);
   }
+  const STEP = [['친구를 골라요', '호랑이, 토끼, 곰 중에 <br>같이 불 친구를 눌러요', () => ART.head('tiger', 'happy')], ['곡을 골라요', '처음이면 <br>‘태 불기’부터 해 봐요', () => ART.icon('tae')], ['손가락을 따라 해요', '거울을 보듯 친구와 <br>똑같이 구멍을 막아요', () => ART.hold('rabbit', FING[73], COL['무'], 'blow').replace(/viewBox="[^"]*"/, 'viewBox="22 238 236 172"')], ['단소를 불어요', '‘따라 불기’를 누르고 <br>마이크를 ‘허용’해요', () => ART.head('bear', 'hard')], ['별 딱지를 모아요', '맞게 불면 다음 음으로 가고 <br>끝까지 불면 별을 받아요', () => ART.sticker]];
+  $('#steps').innerHTML = STEP.map(([t, p, f], i) => `<li><span class="sp">${f()}</span><div><b><i>${i + 1}</i>${t}</b><p>${p}</p></div></li>`).join('');
+  $('#toHow').onclick = () => $('#how').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   $('#sky').innerHTML = ART.scene('home');
   $('#friends').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { me = b.dataset.k; put('dk_me', me); home(); $(`[data-k=${me}]`).focus({ preventScroll: true }); } };
   $('#lv').onclick = e => { const b = e.target.closest('[data-s]'); if (b) location.hash = b.dataset.s; }; $('#toList').onclick = () => { location.hash = ''; };
