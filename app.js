@@ -93,7 +93,7 @@
     if (!song) { home(); document.title = '단소 연습하기'; window.scrollTo(0, 0); return; }
     say(''); document.title = song.name + ' · 단소 연습하기'; $('#nm').textContent = song.name; $('#scene').innerHTML = ART.scene(song.id) + `<div id="flag">${ART.flag}</div><div id="pal">${ART.icon(song.id)}</div>`; sheet(); $('.work').scrollTop = 0; mark(0);
   }
-  const STEP = [['친구를 골라요', '호랑이, 토끼, 곰 중에 <br>같이 불 친구를 눌러요', () => ART.head('tiger', 'happy')], ['곡을 골라요', '처음이면 <br>‘태 불기’부터 해 봐요', () => ART.icon('tae')], ['손가락을 따라 해요', '거울을 보듯 친구와 <br>똑같이 구멍을 막아요', () => ART.hold('rabbit', FING[73], COL['무'], 'blow').replace(/viewBox="[^"]*"/, 'viewBox="22 238 236 172"')], ['단소를 불어요', '‘따라 불기’를 누르고 <br>마이크를 ‘허용’해요', () => ART.head('bear', 'hard')], ['별 딱지를 모아요', '맞게 불면 다음 음으로 가고 <br>끝까지 불면 별을 받아요', () => ART.sticker]];
+  const STEP = [['친구를 골라요', '호랑이, 토끼, 곰 중에 <br>같이 불 친구를 눌러요', () => ART.head('tiger', 'happy')], ['곡을 골라요', '처음이면 <br>‘태 불기’부터 해 봐요', () => ART.icon('tae')], ['손가락을 따라 해요', '거울을 보듯 친구와 <br>똑같이 구멍을 막아요', () => ART.hold('rabbit', FING[73], COL['무'], 'blow').replace(/viewBox="[^"]*"/, 'viewBox="22 238 236 160"')], ['단소를 불어요', '‘따라 불기’를 누르고 <br>마이크를 ‘허용’해요', () => ART.head('bear', 'hard')], ['별 딱지를 모아요', '맞게 불면 다음 음으로 가고 <br>끝까지 불면 별을 받아요', () => ART.sticker]];
   $('#steps').innerHTML = STEP.map(([t, p, f], i) => `<li><span class="sp">${f()}</span><div><b><i>${i + 1}</i>${t}</b><p>${p}</p></div></li>`).join('');
   $('#toHow').onclick = () => $('#how').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   $('#sky').innerHTML = ART.scene('home');
